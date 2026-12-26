@@ -1,0 +1,11 @@
+{
+  "name": "campus-connect",
+  "version": "1.0.0",
+  "description": "CampusConnect — Zero-dependency student community portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/utils.js && node --check js/data.js && node --check js/store.js && node --check js/renderers.js && node --check js/app.js"
+  },
+  "license": "MIT"
+}

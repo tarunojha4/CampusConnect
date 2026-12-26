@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect — Your student community portal for campus discussions, events, clubs, study groups, marketplace, and student directory.">
+  <meta name="color-scheme" content="light dark">
+  <title>CampusConnect — Student Community Portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M16 7L5 12.5 16 18l9-4.5V20h2v-7.5L16 7zm-7 9.2V21c0 2.2 3.1 4 7 4s7-1.8 7-4v-4.8l-7 3.5-7-3.5z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cc_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="leftSidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#feed" class="brand" data-nav="feed" aria-label="CampusConnect home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CampusConnect</span>
+            <span class="brand-sub">Student Portal</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-search" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="globalSearch" placeholder="Search posts, events, clubs, books, students..." aria-label="Search CampusConnect" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>&times;</button>
+        <div class="search-results-popover" id="searchResultsPopover" hidden role="listbox" aria-label="Quick search results"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="dropdown-wrap" id="createDropdownWrap">
+          <button type="button" class="btn btn-primary btn-sm create-btn" id="openCreateMenuBtn" aria-haspopup="menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span class="create-btn-label">Create</span>
+          </button>
+          <div class="dropdown-menu" id="createMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="new-post">
+              <span class="menu-icon menu-icon-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </span>
+              <span><strong>New Post or Poll</strong><small>Share updates, questions, or tips</small></span>
+            </button>
+            <button type="button" role="menuitem" data-action="new-event">
+              <span class="menu-icon menu-icon-orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </span>
+              <span><strong>Host Event</strong><small>Workshops, meetups, socials</small></span>
+            </button>
+            <button type="button" role="menuitem" data-action="new-study">
+              <span class="menu-icon menu-icon-green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </span>
+              <span><strong>Start Study Group</strong><small>Find classmates for any course</small></span>
+            </button>
+            <button type="button" role="menuitem" data-action="new-listing">
+              <span class="menu-icon menu-icon-amber">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              </span>
+              <span><strong>List Item</strong><small>Books, bikes, dorm gear, tutoring</small></span>
+            </button>
+            <button type="button" role="menuitem" data-action="new-club">
+              <span class="menu-icon menu-icon-purple">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <span><strong>Start a Club</strong><small>Launch a new student organization</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dropdown-wrap">
+          <button type="button" class="icon-btn notif-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifMenu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-badge" id="notifBadge" hidden>0</span>
+          </button>
+          <div class="dropdown-menu notif-panel" id="notifMenu" role="region" aria-label="Notifications" hidden>
+            <div class="notif-panel-header">
+              <strong>Notifications</strong>
+              <button type="button" class="text-link-btn" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn theme-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="profile-pill" id="headerProfileBtn" data-nav="profile" aria-label="View your profile">
+          <span class="avatar avatar-sm" id="headerAvatar"></span>
+          <span class="profile-pill-name" id="headerName"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile sidebar backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="left-sidebar" id="leftSidebar" aria-label="Primary navigation">
+      <div class="sidebar-mobile-header">
+        <span class="brand-name">CampusConnect</span>
+        <button type="button" class="icon-btn" id="closeMobileMenuBtn" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <a href="#feed" class="nav-item active" data-nav="feed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Community Feed</span>
+        </a>
+        <a href="#events" class="nav-item" data-nav="events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Events</span>
+          <span class="nav-count" id="navEventsCount"></span>
+        </a>
+        <a href="#clubs" class="nav-item" data-nav="clubs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Clubs &amp; Orgs</span>
+        </a>
+        <a href="#study" class="nav-item" data-nav="study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Study Groups</span>
+        </a>
+        <a href="#marketplace" class="nav-item" data-nav="marketplace">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span>Marketplace</span>
+        </a>
+        <a href="#directory" class="nav-item" data-nav="directory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+          <span>Directory</span>
+        </a>
+        <a href="#profile" class="nav-item" data-nav="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <span>Saved &amp; Profile</span>
+          <span class="nav-count" id="navSavedCount"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-section" aria-label="My joined clubs">
+        <div class="sidebar-section-header">
+          <span>My Clubs</span>
+          <button type="button" class="text-link-btn" data-nav="clubs">Browse</button>
+        </div>
+        <div id="myClubsSidebar" class="my-clubs-list"></div>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-section campus-quick-info" aria-label="Quick tips">
+        <div class="campus-status-card">
+          <div class="status-row">
+            <span class="status-dot open" aria-hidden="true"></span>
+            <span class="status-title">Ready to Use</span>
+          </div>
+          <p class="status-sub">Press / to search across posts, events, clubs &amp; more.</p>
+          <div class="status-divider"></div>
+          <div class="status-row">
+            <span class="status-title">Local Storage</span>
+          </div>
+          <p class="status-sub">Everything you create is saved automatically in your browser.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Dynamic View Area -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div id="activeView"></div>
+    </main>
+
+    <!-- Right Contextual Rail -->
+    <aside class="right-sidebar" id="rightSidebar" aria-label="Campus highlights and quick info">
+      <div id="rightRailContent"></div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Quick mobile navigation">
+    <a href="#feed" class="bottom-nav-item active" data-nav="feed">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Feed</span>
+    </a>
+    <a href="#events" class="bottom-nav-item" data-nav="events">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Events</span>
+    </a>
+    <a href="#clubs" class="bottom-nav-item" data-nav="clubs">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+      <span>Clubs</span>
+    </a>
+    <a href="#marketplace" class="bottom-nav-item" data-nav="marketplace">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+      <span>Market</span>
+    </a>
+    <a href="#profile" class="bottom-nav-item" data-nav="profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Native Accessible Modal Dialog -->
+  <dialog class="modal-dialog" id="appModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Dialog</h2>
+        <button type="button" class="icon-btn modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (works seamlessly over both http:// and file://) -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/renderers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
